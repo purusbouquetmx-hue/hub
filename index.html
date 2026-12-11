@@ -1,114 +1,121 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="material">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Universo | Purus & Lumina</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>purus — buscador semántico</title>
+  <link rel="stylesheet" href="css/base.css" />
 
-    <!-- HOJA DE ESTILOS -->
-    <link rel="stylesheet" href="./css/style.css">
-
-    <!-- TIPOGRAFÍAS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-
-    <!-- FAVICON -->
-    <link rel="icon" type="image/x-icon" href="images/faviconv2.ico">
-    <link rel="icon" type="image/x-icon" sizes="32x32" href="images/favicon32.ico">
-    <link rel="icon" type="image/x-icon" sizes="16x16" href="images/favicon16.ico">
-    <link rel="icon" type="image/x-icon" sizes="192x192" href="images/favicon192.ico">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1a1a2e" />
 </head>
-<body>    
+<body>
 
-    <!-- PANTALLA CINEMATOGRÁFICA DE ENTRADA -->
-    <div class="splash-screen" id="splashScreen">
-        <div class="splash-particles" id="splashParticles"></div>
-        <div class="splash-content">
-            <div class="splash-ornament top">✦</div>
-            <h1 class="splash-title">EL UNIVERSO</h1>
-            <p class="splash-subtitle">Donde la historia, el brillo y el aroma convergen</p>
-            
-            <!-- ESTE ES TU BOTÓN REAL -->
-            <button class="btn-enter" id="btnEnter" data-sound-hover="audio/Shin02.mp3" data-sound-click="audio/click.mp3">
-                <span class="btn-text">INICIAR EXPERIENCIA</span>
-                <span class="btn-icon">✦</span>
-            </button>
-            
-            <div class="splash-ornament bottom">✦</div>
-        </div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="search-wrapper">
+    <div class="search-bar">
+      <span class="logo">purus</span>
+      <input
+        type="text"
+        id="query"
+        placeholder="escribe tu búsqueda..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="suggestions"
+      />
+      <button
+        id="shortcuts-help"
+        class="shortcuts-help"
+        type="button"
+        title="Atajos de teclado"
+        aria-label="Ver atajos de teclado"
+      >⌨</button>
+            <button
+        id="clear-btn"
+        class="clear-btn"
+        type="button"
+        title="Limpiar resultados (Ctrl+L)"
+        aria-label="Limpiar resultados"
+        hidden
+      >✕</button>
+      <button id="search-btn">🔍</button>
+      <button id="deep-btn" class="deep-btn" type="button" title="Deep Search (Shift+Enter)">🧠</button>
+    </div>
+    <ul id="suggestions" class="suggestions" role="listbox"></ul>
+
+    <div id="history" class="history" hidden>
+      <span class="history-label">recientes</span>
+      <div class="history-chips" id="history-chips"></div>
+      <button id="history-clear" class="history-clear" type="button" title="Limpiar historial">✕</button>
     </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="hub-container" id="hubContainer">
-        <div class="ambient-bg"></div>
-        <div class="particles" id="particles"></div>
+    <div id="shortcuts-panel" class="shortcuts-panel" hidden>
+      <h4>Atajos</h4>
+      <ul>
+        <li><kbd>/</kbd> o <kbd>Ctrl K</kbd> — enfocar barra</li>
+        <li><kbd>Esc</kbd> — cerrar sugerencias</li>
+        <li><kbd>Ctrl L</kbd> — limpiar búsqueda</li>
+        <li><kbd>g</kbd> + <kbd>m</kbd> — Material</li>
+        <li><kbd>g</kbd> + <kbd>o</kbd> — Onírico</li>
+        <li><kbd>g</kbd> + <kbd>t</kbd> — Thalassia</li>
+        <li><kbd>g</kbd> + <kbd>u</kbd> — Umbraflora</li>
+        <li><kbd>g</kbd> + <kbd>u</kbd> — Umbraflora</li>
+        <li><kbd>g</kbd> + <kbd>s</kbd> — Starfield</li>
+        <li><kbd>Shift Enter</kbd> — Deep Search</li>
+        <li><kbd>Shift Enter</kbd> — Deep Search</li>
+      </ul>
+    </div>
+  </div>
 
-        <header class="hub-header fade-in">
-            <span class="hub-tagline">Tres mundos. Una esencia.</span>
-            <h2 class="hub-main-title">ELIGE TU DESTINO</h2>
-            <div class="title-line"></div>
-        </header>
+  <div id="quick-access" class="quick-access" hidden>
+    <span class="quick-access-label">accesos</span>
+    <div class="quick-access-grid" id="quick-access-grid"></div>
+    <button id="quick-access-clear" class="quick-access-clear" type="button" title="Limpiar accesos">✕</button>
+  </div>
 
-        <div class="cards-grid">
-            <!-- TARJETA 1: PURORIA -->
-            <a href="https://puroria.pages.dev/" class="hub-card card-puroria" data-sound="audio/chime-water.mp3">
-                <div class="card-bg"></div>
-                <div class="card-shine"></div>
-                <div class="card-content">
-                    <span class="card-category">✦ EL ORIGEN ✦</span>
-                    <h3 class="card-title">PURORIA, LOS ORIGENES</h3>
-                    <p class="card-desc">Sumérgete en la narrativa visual. Un mundo de misterio, tradición y belleza acuática.</p>
-                    <span class="card-cta">Explorar el Mundo <i class="arrow">→</i></span>
-                </div>
-                <div class="card-glow"></div>
-            </a>
+  <div class="plan-selector">
+    <button data-plan="material" class="active">Material</button>
+    <button data-plan="onirico">Onírico</button>
+    <button data-plan="thalassia">Thalassia</button>
+    <button data-plan="umbraflora">Umbraflora</button>
+    <button data-plan="starfield">Starfield</button>
+  </div>
 
-            <!-- TARJETA 2: LUMINA ORIGEN -->
-            <a href="https://purusbouquetmx-hue.github.io/lumina-origen/" class="hub-card card-lumina" data-sound="audio/chime-gold.mp3">
-                <div class="card-bg"></div>
-                <div class="card-shine"></div>
-                <div class="card-content">
-                    <span class="card-category">✦ EL BRILLO ✦</span>
-                    <h3 class="card-title">LUMINA ORIGEN</h3>
-                    <p class="card-desc">Joyería de acero y oro 18K. Piezas únicas que cuentan tu historia y reflejan tu esencia.</p>
-                    <span class="card-cta">Descubrir Colección <i class="arrow">→</i></span>
-                </div>
-                <div class="card-glow"></div>
-            </a>
+  <div id="synthesis" class="synthesis" hidden>
+    <div class="synthesis-head">
+      <span class="synthesis-badge">✦ síntesis</span>
+      <span class="synthesis-meta" id="synthesis-meta"></span>
+    </div>
+    <p class="synthesis-text" id="synthesis-text"></p>
+    <div class="synthesis-sources" id="synthesis-sources"></div>
+  </div>
 
-            <!-- TARJETA 3: PURUS BOUQUET -->
-            <a href="https://purusbouquetmx-hue.github.io/purus-bouquet/" class="hub-card card-purus" data-sound="audio/chime-nature.mp3">
-                <div class="card-bg"></div>
-                <div class="card-shine"></div>
-                <div class="card-content">
-                    <span class="card-category">✦ LA ESENCIA ✦</span>
-                    <h3 class="card-title">PURUS BOUQUET</h3>
-                    <p class="card-desc">Perfumería artesanal y arte 3D. Fragancias que honran la tradición y capturan el alma.</p>
-                    <span class="card-cta">Sentir el Aroma <i class="arrow">→</i></span>
-                </div>
-                <div class="card-glow"></div>
-            </a>
-        </div>
+  <div id="filters" class="filters" hidden>
+    <span class="filters-label">filtrar</span>
+    <div class="filters-chips" id="filters-chips"></div>
+  </div>
 
-        <!-- Botón de Regreso a Inicio -->
-        <button class="home-btn" id="homeBtn" title="Volver al inicio">
-            <span class="home-icon">⌂</span>
-            <span class="home-text">INICIO</span>
-        </button>
+  <div id="deep-status" class="deep-status" hidden>
+    <div class="deep-status-head">
+      <span class="deep-badge">🧠 deep search</span>
+      <span class="deep-meta" id="deep-meta">procesando…</span>
+    </div>
+    <ol class="deep-steps" id="deep-steps"></ol>
+  </div>
 
-        <!-- Botón de Silencio -->
-        <button class="mute-btn" id="muteBtn" title="Silenciar/Activar sonido">
-            <span id="muteIcon">🔊</span>
-        </button>
+  
+  <div id="results" class="cascade"></div>
 
-        <!-- Audio Ambiental de Fondo -->
-        <audio id="bgMusic" loop preload="auto">
-            <source src="audio/ambient-universe.mp3" type="audio/mpeg">
-        </audio>
-    </main>
+  <script src="js/themes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js?v=3"></script>
+  <script type="module" src="js/three-bg.js"></script>
 
-    <!-- El script se llama al final -->
-    <script src="js/main.js"></script>
 </body>
 </html>
